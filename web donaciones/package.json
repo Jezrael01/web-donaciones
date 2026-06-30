@@ -1,0 +1,9 @@
+{
+  "name": "psm-donaciones-dashboard",
+  "version": "1.0.0",
+  "description": "Dashboard de donaciones para el Grupo de Ayuda Estudiantes del PSM",
+  "main": "api/donations.js",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0"
+  }
+}

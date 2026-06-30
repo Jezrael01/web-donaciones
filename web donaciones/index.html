@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Donaciones PSM</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            500: '#10b981', // emerald-500
+                            600: '#059669', // emerald-600
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col items-center py-10 px-4">
+    
+    <div class="w-full max-w-5xl">
+        <!-- Encabezado -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-500 mb-4">
+                Grupo de Ayuda PSM
+            </h1>
+            <p class="text-slate-400 text-lg">Fondo de apoyo para afectados por los sismos</p>
+        </header>
+
+        <!-- Tarjetas Estadísticas -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <!-- Total USD -->
+            <div class="glass-panel rounded-2xl p-6 shadow-xl relative overflow-hidden group">
+                <div class="absolute -right-6 -top-6 text-emerald-500/10 group-hover:text-emerald-500/20 transition-colors duration-300">
+                    <i class="fa-solid fa-dollar-sign text-9xl"></i>
+                </div>
+                <h3 class="text-slate-400 text-sm font-medium mb-1 uppercase tracking-wider">Total Recaudado</h3>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-4xl font-bold text-white">$<span id="total-usd">0.00</span></span>
+                    <span class="text-emerald-400 text-sm font-medium">USD</span>
+                </div>
+            </div>
+
+            <!-- Total Bs -->
+            <div class="glass-panel rounded-2xl p-6 shadow-xl relative overflow-hidden group">
+                <div class="absolute -right-6 -top-6 text-cyan-500/10 group-hover:text-cyan-500/20 transition-colors duration-300">
+                    <i class="fa-solid fa-coins text-9xl"></i>
+                </div>
+                <h3 class="text-slate-400 text-sm font-medium mb-1 uppercase tracking-wider">Total en Bolívares</h3>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-4xl font-bold text-white">Bs <span id="total-bs">0.00</span></span>
+                </div>
+                <p class="text-xs text-slate-500 mt-2">Tasa BCV actual: Bs <span id="current-rate">...</span></p>
+            </div>
+
+            <!-- Aportes -->
+            <div class="glass-panel rounded-2xl p-6 shadow-xl relative overflow-hidden group">
+                <div class="absolute -right-6 -top-6 text-purple-500/10 group-hover:text-purple-500/20 transition-colors duration-300">
+                    <i class="fa-solid fa-users text-9xl"></i>
+                </div>
+                <h3 class="text-slate-400 text-sm font-medium mb-1 uppercase tracking-wider">Aportes Recibidos</h3>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-4xl font-bold text-white" id="total-count">0</span>
+                    <span class="text-purple-400 text-sm font-medium">donaciones</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barra de Progreso -->
+        <div class="glass-panel rounded-2xl p-8 shadow-xl mb-8">
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <h2 class="text-xl font-bold text-white">Progreso de la Meta</h2>
+                    <p class="text-slate-400 text-sm">Ayúdanos a alcanzar nuestra meta de $<span id="goal-amount">1000</span></p>
+                </div>
+                <div class="text-right">
+                    <span class="text-3xl font-bold text-emerald-400" id="progress-text">0%</span>
+                </div>
+            </div>
+            
+            <div class="w-full bg-slate-800 rounded-full h-6 border border-slate-700 overflow-hidden relative">
+                <!-- Brillo animado en la barra -->
+                <div id="progress-bar" class="bg-gradient-to-r from-emerald-500 to-cyan-400 h-6 rounded-full transition-all duration-1000 ease-out w-0 relative">
+                    <div class="absolute top-0 left-0 right-0 bottom-0 bg-white/20 progress-stripes"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center text-slate-500 text-sm mt-12 flex justify-between items-center">
+            <p>&copy; 2026 Grupo de Ayuda Estudiantes del PSM</p>
+            <a href="/admin.html" class="text-slate-600 hover:text-slate-300 transition"><i class="fa-solid fa-lock"></i> Admin</a>
+        </footer>
+    </div>
+
+    <style>
+        .progress-stripes {
+            background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.15) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.15) 75%, transparent 75%, transparent);
+            background-size: 1rem 1rem;
+            animation: moveStripes 1s linear infinite;
+        }
+        @keyframes moveStripes {
+            0% { background-position: 1rem 0; }
+            100% { background-position: 0 0; }
+        }
+    </style>
+    
+    <script src="/js/app.js"></script>
+</body>
+</html>
